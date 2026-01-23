@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Assignment.Persistence;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -6,11 +7,11 @@ namespace Assignment.UseCases
 {
     public class StationeryService
     {
-        private readonly EmployeeManager _employees;
-        private readonly StockManager _stock;
-        private readonly TransactionLogManager _log;
+        private readonly IEmployeeStore _employees;
+        private readonly IStockStore _stock;
+        private readonly ITransactionLogStore _log;
 
-        public StationeryService(EmployeeManager employees, StockManager stock, TransactionLogManager log)
+        public StationeryService(IEmployeeStore employees, IStockStore stock, ITransactionLogStore log)
         {
             _employees = employees;
             _stock = stock;
@@ -54,7 +55,8 @@ namespace Assignment.UseCases
 
             try
             {
-                item.AddQuantity(quantityToAdd);
+                int newQuantity = item.Quantity + quantityToAdd;
+                _stock.UpdateQuantity(itemId, newQuantity);
 
                 _log.AddTransactionLog(new TransactionLogEntry(
                     "Quantity Added", item.ID, item.Name, price, quantityToAdd, employeeName, DateTime.Now));
@@ -78,10 +80,15 @@ namespace Assignment.UseCases
 
             try
             {
-                item.RemoveQuantity(quantityToRemove);
+                int newQuantity = item.Quantity - quantityToRemove;
+                if (newQuantity < 0)
+                    return OperationResult.Fail("ERROR: Not enough stock");
+
+                _stock.UpdateQuantity(itemId, newQuantity);
 
                 _log.AddTransactionLog(new TransactionLogEntry(
                     "Quantity Removed", item.ID, item.Name, -1, quantityToRemove, employeeName, DateTime.Now));
+
 
                 return OperationResult.Ok();
             }

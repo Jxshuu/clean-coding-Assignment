@@ -1,8 +1,9 @@
 ﻿using System.Collections.Generic;
+using Assignment.Persistence;
 
 namespace Assignment
 {
-    public class EmployeeManager
+    public class EmployeeManager :IEmployeeStore
     {
         private Dictionary<string, Employee> employees;
 

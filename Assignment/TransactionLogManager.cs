@@ -1,8 +1,9 @@
 ﻿using System.Collections.Generic;
+using Assignment.Persistence;
 
 namespace Assignment
 {
-    public class TransactionLogManager
+    public class TransactionLogManager : ITransactionLogStore
     {
         private List<TransactionLogEntry> transactions;
 

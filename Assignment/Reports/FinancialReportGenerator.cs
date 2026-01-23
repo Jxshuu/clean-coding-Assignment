@@ -1,21 +1,19 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using System.Collections.Generic;
+using Assignment.Persistence;
 
 namespace Assignment.Reports
 {
     public class FinancialReportGenerator
     {
-        private readonly TransactionLogManager _log;
+        private readonly ITransactionLogStore _log;
 
-        public FinancialReportGenerator(TransactionLogManager log)
+        public FinancialReportGenerator(ITransactionLogStore log)
         {
             _log = log;
         }
 
         public FinancialReport Generate()
         {
-            // aggregate by item name (or ID if you prefer)
             var totals = new Dictionary<string, double>();
             double grandTotal = 0;
 

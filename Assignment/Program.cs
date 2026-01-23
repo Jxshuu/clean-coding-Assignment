@@ -1,5 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
+using Assignment.Persistence;
+using Assignment.Persistence.MySql;
+using Assignment.UseCases;
+
 
 namespace Assignment
 {
@@ -14,10 +18,13 @@ namespace Assignment
         private const int VIEW_PERSONAL_USAGE_REPORT = 7;
         private const int EXIT = 8;
 
-        private static readonly EmployeeManager employeeManager = new EmployeeManager();
-        private static readonly StockManager stockManager = new StockManager();
-        private static readonly TransactionLogManager transactionLogManager = new TransactionLogManager();
-        private static readonly Assignment.UseCases.StationeryService stationeryService = new Assignment.UseCases.StationeryService(employeeManager, stockManager, transactionLogManager);
+        private static readonly IEmployeeStore employeeStore = new MySqlEmployeeStore();
+        private static readonly IStockStore stockStore = new MySqlStockStore();
+        private static readonly ITransactionLogStore transactionLogStore = new MySqlTransactionLogStore();
+
+        private static readonly StationeryService stationeryService =
+            new StationeryService(employeeStore, stockStore, transactionLogStore);
+
 
 
         static void Main(string[] args)
@@ -85,28 +92,37 @@ namespace Assignment
             return option;
         }
 
-        private static void InitialiseData()
-        {
-            employeeManager.AddEmployee(new Employee("Graham"));
-            employeeManager.AddEmployee(new Employee("Phil"));
-            employeeManager.AddEmployee(new Employee("Jan"));
+        //private static void InitialiseData()
+        //{
+        //    // Optional: only run this once or you’ll insert duplicates every run.
+        //    // For now, simplest approach is: comment this out after first run,
+        //    // or clear tables in phpMyAdmin before running again.
 
-            Item i1 = stockManager.AddItem(1, "Pencil", 10);
-            transactionLogManager.AddTransactionLog(
-                new TransactionLogEntry("Item Added", i1.ID, i1.Name, 0.25f, i1.Quantity, "Graham", DateTime.Now));
+        //    employeeStore.AddEmployee(new Employee("Graham"));
+        //    employeeStore.AddEmployee(new Employee("Phil"));
+        //    employeeStore.AddEmployee(new Employee("Jan"));
 
-            Item i2 = stockManager.AddItem(2, "Eraser", 20);
-            transactionLogManager.AddTransactionLog(
-                new TransactionLogEntry("Item Added", i2.ID, i2.Name, 0.15f, i2.Quantity, "Phil", DateTime.Now));
+        //    Item i1 = stockStore.AddItem(1, "Pencil", 10);
+        //    transactionLogStore.AddTransactionLog(
+        //        new TransactionLogEntry("Item Added", i1.ID, i1.Name, 0.25f, i1.Quantity, "Graham", DateTime.Now));
 
-            i2.RemoveQuantity(4);
-            transactionLogManager.AddTransactionLog(
-                new TransactionLogEntry("Quantity Removed", i2.ID, i2.Name, -1, 4, "Graham", DateTime.Now));
+        //    Item i2 = stockStore.AddItem(2, "Eraser", 20);
+        //    transactionLogStore.AddTransactionLog(
+        //        new TransactionLogEntry("Item Added", i2.ID, i2.Name, 0.15f, i2.Quantity, "Phil", DateTime.Now));
 
-            i2.AddQuantity(2);
-            transactionLogManager.AddTransactionLog(
-                new TransactionLogEntry("Quantity Added", i2.ID, i2.Name, 0.33, 2, "Phil", DateTime.Now));
-        }
+        //    // Remove 4 (persist via UpdateQuantity)
+        //    int qtyAfterRemove = i2.Quantity - 4;
+        //    stockStore.UpdateQuantity(i2.ID, qtyAfterRemove);
+        //    transactionLogStore.AddTransactionLog(
+        //        new TransactionLogEntry("Quantity Removed", i2.ID, i2.Name, -1, 4, "Graham", DateTime.Now));
+
+        //    // Add 2 (persist via UpdateQuantity)
+        //    int qtyAfterAdd = qtyAfterRemove + 2;
+        //    stockStore.UpdateQuantity(i2.ID, qtyAfterAdd);
+        //    transactionLogStore.AddTransactionLog(
+        //        new TransactionLogEntry("Quantity Added", i2.ID, i2.Name, 0.33, 2, "Phil", DateTime.Now));
+        //}
+
 
         public static void AddItemToStock()
         {
@@ -168,7 +184,7 @@ namespace Assignment
 
         public static void ViewFinancialReport()
         {
-            var generator = new Assignment.Reports.FinancialReportGenerator(transactionLogManager);
+            var generator = new Assignment.Reports.FinancialReportGenerator(transactionLogStore);
             var report = generator.Generate();
 
             Console.WriteLine("\nFinancial Report:");
@@ -189,7 +205,7 @@ namespace Assignment
                 "Name",
                 "Quantity");
 
-            foreach (Item i in stockManager.GetItems())
+            foreach (Item i in stockStore.GetItems())
             {
                 Console.WriteLine(
                     "\t{0, -4} {1, -20} {2, -20}",
@@ -211,7 +227,7 @@ namespace Assignment
                 "Name",
                 "Quantity Removed");
 
-            foreach (TransactionLogEntry entry in transactionLogManager.GetTransactionLog())
+            foreach (TransactionLogEntry entry in transactionLogStore.GetTransactionLog())
             {
                 if (entry.TypeOfTransaction.Equals("Quantity Removed") && entry.EmployeeName == employeeName)
                 {
@@ -227,7 +243,7 @@ namespace Assignment
 
         private static void ViewTransactionLog()
         {
-            List<TransactionLogEntry> tls = transactionLogManager.GetTransactionLog();
+            List<TransactionLogEntry> tls = transactionLogStore.GetTransactionLog();
 
             Console.WriteLine("\nTransaction Log:");
             Console.WriteLine(
