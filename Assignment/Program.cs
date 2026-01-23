@@ -17,6 +17,8 @@ namespace Assignment
         private static readonly EmployeeManager employeeManager = new EmployeeManager();
         private static readonly StockManager stockManager = new StockManager();
         private static readonly TransactionLogManager transactionLogManager = new TransactionLogManager();
+        private static readonly Assignment.UseCases.StationeryService stationeryService = new Assignment.UseCases.StationeryService(employeeManager, stockManager, transactionLogManager);
+
 
         static void Main(string[] args)
         {
@@ -108,133 +110,75 @@ namespace Assignment
 
         public static void AddItemToStock()
         {
-            try
+            string employeeName = ConsoleReader.ReadString("\nEmployee Name");
+            int itemId = ConsoleReader.ReadInteger("Item ID");
+            string itemName = ConsoleReader.ReadString("Item Name");
+            int itemQuantity = ConsoleReader.ReadInteger("Item Quantity");
+            double itemPrice = ConsoleReader.ReadDouble("Item Price");
+
+            var result = stationeryService.AddItemToStock(employeeName, itemId, itemName, itemQuantity, itemPrice);
+
+            if (!result.Success)
             {
-                string employeeName = ConsoleReader.ReadString("\nEmployee Name");
-                if (employeeManager.FindEmployee(employeeName) == null)
-                {
-                    throw new Exception("ERROR: Employee not found");
-                }
-
-                int itemId = ConsoleReader.ReadInteger("Item ID");
-                string itemName = ConsoleReader.ReadString("Item Name");
-                int itemQuantity = ConsoleReader.ReadInteger("Item Quantity");
-                double itemPrice = ConsoleReader.ReadDouble("Item Price");
-
-                if (itemPrice < 0)
-                {
-                    throw new Exception("ERROR: Price below 0");
-                }
-
-                Item i = stockManager.AddItem(itemId, itemName, itemQuantity);
-                transactionLogManager.AddTransactionLog(
-                    new TransactionLogEntry("Item Added", i.ID, i.Name, itemPrice, i.Quantity, employeeName, DateTime.Now));
-
-                Console.WriteLine("Item Added");
-                ViewInventoryReport();
+                Console.WriteLine(result.Error);
+                return;
             }
-            catch (Exception e)
-            {
-                Console.WriteLine(e.Message);
-            }
+
+            Console.WriteLine("Item Added");
+            ViewInventoryReport();
         }
+
 
         public static void AddQuantityToItem()
         {
-            try
+            string employeeName = ConsoleReader.ReadString("\nEmployee Name");
+            int itemId = ConsoleReader.ReadInteger("Item ID");
+            int quantityToAdd = ConsoleReader.ReadInteger("How many items would you like to add?");
+            double itemPrice = ConsoleReader.ReadDouble("Item Price");
+
+            var result = stationeryService.AddQuantityToItem(employeeName, itemId, quantityToAdd, itemPrice);
+
+            if (!result.Success)
             {
-                string employeeName = ConsoleReader.ReadString("\nEmployee Name");
-                if (employeeManager.FindEmployee(employeeName) == null)
-                {
-                    throw new Exception("ERROR: Employee not found");
-                }
-
-                int itemId = ConsoleReader.ReadInteger("Item ID");
-                Item item = stockManager.FindItem(itemId);
-                if (item == null)
-                {
-                    throw new Exception("ERROR: Item not found");
-                }
-
-                int quantityToAdd = ConsoleReader.ReadInteger("How many items would you like to add?");
-                double itemPrice = ConsoleReader.ReadDouble("Item Price");
-
-                if (itemPrice < 0)
-                {
-                    throw new Exception("ERROR: Price below 0");
-                }
-
-                item.AddQuantity(quantityToAdd);
-                Console.WriteLine(
-                    "{0} items have been added to Item ID: {1} on {2}",
-                    quantityToAdd,
-                    itemId,
-                    DateTime.Now.ToString("dd/MM/yyyy"));
-
-                transactionLogManager.AddTransactionLog(
-                    new TransactionLogEntry("Quantity Added", item.ID, item.Name, itemPrice, quantityToAdd, employeeName, DateTime.Now));
+                Console.WriteLine(result.Error);
+                return;
             }
-            catch (Exception e)
-            { 
-                Console.WriteLine(e.Message); 
-            }
+
+            Console.WriteLine("Quantity added.");
         }
+
 
         public static void TakeQuantityFromItem()
         {
-            try
+            string employeeName = ConsoleReader.ReadString("\nEmployee Name");
+            int itemId = ConsoleReader.ReadInteger("Item ID");
+            int quantityToRemove = ConsoleReader.ReadInteger("How many items would you like to remove?");
+
+            var result = stationeryService.TakeQuantityFromItem(employeeName, itemId, quantityToRemove);
+
+            if (!result.Success)
             {
-                string employeeName = ConsoleReader.ReadString("\nEmployee Name");
-                if (employeeManager.FindEmployee(employeeName) == null)
-                {
-                    throw new Exception("ERROR: Employee not found");
-                }
-
-                int itemId = ConsoleReader.ReadInteger("Item ID");
-                Item item = stockManager.FindItem(itemId);
-                if (item == null)
-                {
-                    throw new Exception("ERROR: Item not found");
-                }
-
-                int quantityToRemove = ConsoleReader.ReadInteger("How many items would you like to remove?");
-
-                item.RemoveQuantity(quantityToRemove);
-                Console.WriteLine(
-                    "{0} has removed {1} of Item ID: {2} on {3}",
-                    employeeName,
-                    quantityToRemove,
-                    itemId,
-                    DateTime.Now.ToString("dd/MM/yyyy"));
-
-                transactionLogManager.AddTransactionLog(
-                    new TransactionLogEntry("Quantity Removed", item.ID, item.Name, -1, quantityToRemove, employeeName, DateTime.Now));
+                Console.WriteLine(result.Error);
+                return;
             }
-            catch (Exception e)
-            {
-                Console.WriteLine(e.Message);
-            }
+
+            Console.WriteLine("Quantity removed.");
         }
+
 
         public static void ViewFinancialReport()
         {
-            double total = 0;
+            var generator = new Assignment.Reports.FinancialReportGenerator(transactionLogManager);
+            var report = generator.Generate();
 
             Console.WriteLine("\nFinancial Report:");
-
-            foreach (TransactionLogEntry entry in transactionLogManager.GetTransactionLog())
+            foreach (var line in report.Lines)
             {
-                if (entry.TypeOfTransaction.Equals("Item Added") 
-                    || entry.TypeOfTransaction.Equals("Quantity Added"))
-                {
-                    double cost = entry.ItemPrice * entry.Quantity;
-                    Console.WriteLine("{0}: Total price of item: {1:C}", entry.ItemName, cost);
-                    total += cost;
-                }
+                Console.WriteLine("{0}: Total price of item: {1:C}", line.ItemName, line.TotalCost);
             }
-
-            Console.WriteLine("{0}: {1:C}", "Total price of all items", total);
+            Console.WriteLine("{0}: {1:C}", "Total price of all items", report.GrandTotal);
         }
+
 
         private static void ViewInventoryReport()
         {

@@ -4,30 +4,31 @@ namespace Assignment
 {
     public class ConsoleReader
     {
-
         public static int ReadInteger(string prompt)
         {
-            try
+            while (true)
             {
                 Console.Write(prompt + ": > ");
-                return Convert.ToInt32(Console.ReadLine());
-            }
-            catch (Exception)
-            {
-                return -1;
+                string input = Console.ReadLine();
+
+                if (int.TryParse(input, out int value))
+                    return value;
+
+                Console.WriteLine("Invalid number. Please enter an integer.");
             }
         }
 
         public static double ReadDouble(string prompt)
         {
-            try
+            while (true)
             {
                 Console.Write(prompt + ": > ");
-                return Convert.ToDouble(Console.ReadLine());
-            }
-            catch (Exception)
-            {
-                return -1;
+                string input = Console.ReadLine();
+
+                if (double.TryParse(input, out double value))
+                    return value;
+
+                Console.WriteLine("Invalid number. Please enter a number.");
             }
         }
 
