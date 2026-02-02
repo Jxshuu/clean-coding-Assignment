@@ -59,7 +59,6 @@ namespace Assignment
             if (newQuantity < 0)
                 throw new Exception("ERROR: Quantity below 0");
 
-            // Update via existing domain methods so it works even if Quantity has no setter
             int diff = newQuantity - item.Quantity;
             if (diff > 0) item.AddQuantity(diff);
             else if (diff < 0) item.RemoveQuantity(-diff);

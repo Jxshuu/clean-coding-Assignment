@@ -11,7 +11,7 @@ namespace AssignmentTests
         [TestMethod]
         public void ReadInteger_InvalidThenValidInput_ReturnsValidNumber()
         {
-            // Arrange: user types abc, then 12
+            // Arrange
             Console.SetIn(new StringReader("abc\n12\n"));
 
             // Act
@@ -20,5 +20,20 @@ namespace AssignmentTests
             // Assert
             Assert.AreEqual(12, value);
         }
+        [TestMethod]
+        public void ReadDouble_InvalidThenValidInput_ReturnsValidNumber()
+        {
+            // Arrange
+            var input = new System.IO.StringReader("abc\n1.25\n");
+            Console.SetIn(input);
+
+            // Act
+            double result = Assignment.ConsoleReader.ReadDouble("Price");
+
+            // Assert
+            Assert.AreEqual(1.25, result, 0.0001);
+        }
+
     }
+
 }

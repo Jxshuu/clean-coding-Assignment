@@ -20,4 +20,8 @@
     <ProjectReference Include="..\Assignment\Assignment.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="TestResults\" />
+  </ItemGroup>
+
 </Project>

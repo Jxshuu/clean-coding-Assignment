@@ -10,7 +10,6 @@ namespace Assignment.Persistence.MySql
         {
             using var conn = GetConnection();
 
-            // check duplicate
             if (FindItem(id) != null)
                 throw new Exception("Item is already in stock. Quantity NOT updated");
 

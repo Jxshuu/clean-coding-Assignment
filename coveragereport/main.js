@@ -213,19 +213,40 @@ var assemblies = [
   {
     "name": "Assignment",
     "classes": [
-      { "name": "Assignment.ConsoleReader", "rp": "Assignment_ConsoleReader.html", "cl": 10, "ucl": 14, "cal": 24, "tl": 41, "cb": 2, "tb": 4, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "Assignment.ConsoleReader", "rp": "Assignment_ConsoleReader.html", "cl": 20, "ucl": 4, "cal": 24, "tl": 41, "cb": 4, "tb": 4, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "Assignment.Domain.NullEmployee", "rp": "Assignment_NullEmployee.html", "cl": 0, "ucl": 2, "cal": 2, "tl": 9, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "Assignment.Domain.NullItem", "rp": "Assignment_NullItem.html", "cl": 0, "ucl": 2, "cal": 2, "tl": 11, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "Assignment.Employee", "rp": "Assignment_Employee.html", "cl": 5, "ucl": 0, "cal": 5, "tl": 12, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "Assignment.EmployeeManager", "rp": "Assignment_EmployeeManager.html", "cl": 14, "ucl": 0, "cal": 14, "tl": 31, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "Assignment.Item", "rp": "Assignment_Item.html", "cl": 38, "ucl": 4, "cal": 42, "tl": 67, "cb": 12, "tb": 14, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "Assignment.Program", "rp": "Assignment_Program.html", "cl": 0, "ucl": 177, "cal": 177, "tl": 257, "cb": 0, "tb": 36, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "Assignment.EmployeeManager", "rp": "Assignment_EmployeeManager.html", "cl": 14, "ucl": 0, "cal": 14, "tl": 33, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "Assignment.Item", "rp": "Assignment_Item.html", "cl": 36, "ucl": 6, "cal": 42, "tl": 67, "cb": 11, "tb": 14, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "Assignment.Persistence.Factory.MySqlPersistenceFactory", "rp": "Assignment_MySqlPersistenceFactory.html", "cl": 0, "ucl": 3, "cal": 3, "tl": 11, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "Assignment.Persistence.MySql.DatabaseSeeder", "rp": "Assignment_DatabaseSeeder.html", "cl": 0, "ucl": 21, "cal": 21, "tl": 41, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "Assignment.Persistence.MySql.MySqlDatabaseGateway", "rp": "Assignment_MySqlDatabaseGateway.html", "cl": 0, "ucl": 6, "cal": 6, "tl": 17, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "Assignment.Persistence.MySql.MySqlEmployeeStore", "rp": "Assignment_MySqlEmployeeStore.html", "cl": 0, "ucl": 15, "cal": 15, "tl": 27, "cb": 0, "tb": 2, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "Assignment.Persistence.MySql.MySqlStockStore", "rp": "Assignment_MySqlStockStore.html", "cl": 0, "ucl": 42, "cal": 42, "tl": 66, "cb": 0, "tb": 6, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "Assignment.Persistence.MySql.MySqlTransactionLogStore", "rp": "Assignment_MySqlTransactionLogStore.html", "cl": 0, "ucl": 37, "cal": 37, "tl": 54, "cb": 0, "tb": 2, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "Assignment.Program", "rp": "Assignment_Program.html", "cl": 0, "ucl": 52, "cal": 52, "tl": 89, "cb": 0, "tb": 8, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "Assignment.Reports.FinancialReport", "rp": "Assignment_FinancialReport.html", "cl": 2, "ucl": 0, "cal": 2, "tl": 18, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "Assignment.Reports.FinancialReportGenerator", "rp": "Assignment_FinancialReportGenerator.html", "cl": 29, "ucl": 0, "cal": 29, "tl": 50, "cb": 10, "tb": 10, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "Assignment.Reports.FinancialReportGenerator", "rp": "Assignment_FinancialReportGenerator.html", "cl": 29, "ucl": 0, "cal": 29, "tl": 48, "cb": 10, "tb": 10, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "Assignment.Reports.FinancialReportLine", "rp": "Assignment_FinancialReportLine.html", "cl": 2, "ucl": 0, "cal": 2, "tl": 18, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "Assignment.StockManager", "rp": "Assignment_StockManager.html", "cl": 19, "ucl": 6, "cal": 25, "tl": 52, "cb": 2, "tb": 2, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "Assignment.StockManager", "rp": "Assignment_StockManager.html", "cl": 27, "ucl": 8, "cal": 35, "tl": 67, "cb": 8, "tb": 10, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "Assignment.TransactionLogEntry", "rp": "Assignment_TransactionLogEntry.html", "cl": 16, "ucl": 1, "cal": 17, "tl": 26, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "Assignment.TransactionLogManager", "rp": "Assignment_TransactionLogManager.html", "cl": 10, "ucl": 0, "cal": 10, "tl": 24, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "Assignment.TransactionLogManager", "rp": "Assignment_TransactionLogManager.html", "cl": 10, "ucl": 0, "cal": 10, "tl": 25, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "Assignment.UI.Commands.AddItemCommand", "rp": "Assignment_AddItemCommand.html", "cl": 18, "ucl": 0, "cal": 18, "tl": 36, "cb": 2, "tb": 2, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "Assignment.UI.Commands.AddQuantityCommand", "rp": "Assignment_AddQuantityCommand.html", "cl": 0, "ucl": 17, "cal": 17, "tl": 35, "cb": 0, "tb": 2, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "Assignment.UI.Commands.TakeQuantityCommand", "rp": "Assignment_TakeQuantityCommand.html", "cl": 0, "ucl": 16, "cal": 16, "tl": 34, "cb": 0, "tb": 2, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "Assignment.UI.Commands.ViewFinancialReportCommand", "rp": "Assignment_ViewFinancialReportCommand.html", "cl": 0, "ucl": 11, "cal": 11, "tl": 25, "cb": 0, "tb": 2, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "Assignment.UI.Commands.ViewInventoryCommand", "rp": "Assignment_ViewInventoryCommand.html", "cl": 0, "ucl": 13, "cal": 13, "tl": 28, "cb": 0, "tb": 2, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "Assignment.UI.Commands.ViewPersonalUsageReportCommand", "rp": "Assignment_ViewPersonalUsageReportCommand.html", "cl": 0, "ucl": 22, "cal": 22, "tl": 38, "cb": 0, "tb": 6, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "Assignment.UI.Commands.ViewTransactionLogCommand", "rp": "Assignment_ViewTransactionLogCommand.html", "cl": 0, "ucl": 23, "cal": 23, "tl": 37, "cb": 0, "tb": 4, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "Assignment.UI.ConsoleUserIO", "rp": "Assignment_ConsoleUserIO.html", "cl": 0, "ucl": 6, "cal": 6, "tl": 16, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "Assignment.UseCases.ApplicationFacade", "rp": "Assignment_ApplicationFacade.html", "cl": 11, "ucl": 0, "cal": 11, "tl": 21, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "Assignment.UseCases.OperationResult", "rp": "Assignment_OperationResult.html", "cl": 9, "ucl": 0, "cal": 9, "tl": 21, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "Assignment.UseCases.StationeryService", "rp": "Assignment_StationeryService.html", "cl": 49, "ucl": 3, "cal": 52, "tl": 94, "cb": 14, "tb": 14, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "Assignment.UseCases.Operations.AddItemOperation", "rp": "Assignment_AddItemOperation.html", "cl": 29, "ucl": 1, "cal": 30, "tl": 59, "cb": 5, "tb": 6, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "Assignment.UseCases.Operations.AddQuantityOperation", "rp": "Assignment_AddQuantityOperation.html", "cl": 32, "ucl": 1, "cal": 33, "tl": 61, "cb": 7, "tb": 8, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "Assignment.UseCases.Operations.StockOperationTemplate", "rp": "Assignment_StockOperationTemplate.html", "cl": 17, "ucl": 0, "cal": 17, "tl": 40, "cb": 2, "tb": 2, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "Assignment.UseCases.Operations.TakeQuantityOperation", "rp": "Assignment_TakeQuantityOperation.html", "cl": 33, "ucl": 0, "cal": 33, "tl": 60, "cb": 8, "tb": 8, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "Assignment.UseCases.StationeryService", "rp": "Assignment_StationeryService.html", "cl": 18, "ucl": 0, "cal": 18, "tl": 37, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
     ]},
 ];
 
@@ -240,19 +261,7 @@ var riskHotspotMetrics = [
 
 var riskHotspots = [
   {
-    "assembly": "Assignment", "class": "Assignment.Program", "reportPath": "Assignment_Program.html", "methodName": "Main(System.String[])", "methodShortName": "Main(...)", "fileIndex": 0, "line": 24,
-    "metrics": [
-      { "value": 110, "exceeded": true },
-      { "value": 10, "exceeded": false },
-    ]},
-  {
-    "assembly": "Assignment", "class": "Assignment.Program", "reportPath": "Assignment_Program.html", "methodName": "ViewPersonalUsageReport()", "methodShortName": "ViewPersonalUsageReport()", "fileIndex": 0, "line": 203,
-    "metrics": [
-      { "value": 42, "exceeded": true },
-      { "value": 6, "exceeded": false },
-    ]},
-  {
-    "assembly": "Assignment", "class": "Assignment.Program", "reportPath": "Assignment_Program.html", "methodName": "ViewTransactionLog()", "methodShortName": "ViewTransactionLog()", "fileIndex": 0, "line": 229,
+    "assembly": "Assignment", "class": "Assignment.UI.Commands.ViewPersonalUsageReportCommand", "reportPath": "Assignment_ViewPersonalUsageReportCommand.html", "methodName": "Execute()", "methodShortName": "Execute()", "fileIndex": 0, "line": 18,
     "metrics": [
       { "value": 42, "exceeded": true },
       { "value": 6, "exceeded": false },

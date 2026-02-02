@@ -10,7 +10,6 @@ namespace Assignment.Persistence
         Item FindItem(int id);
         IEnumerable<Item> GetItems();
 
-        // Important for DB: update quantities via store, not by mutating Item in memory
         void UpdateQuantity(int itemId, int newQuantity);
     }
 }

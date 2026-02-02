@@ -1,7 +1,5 @@
 ﻿using Assignment.Persistence;
-using System;
-using System.Collections.Generic;
-using System.Text;
+using Assignment.UseCases.Operations;
 
 namespace Assignment.UseCases
 {
@@ -20,82 +18,20 @@ namespace Assignment.UseCases
 
         public OperationResult AddItemToStock(string employeeName, int itemId, string itemName, int quantity, double price)
         {
-            if (_employees.FindEmployee(employeeName) == null)
-                return OperationResult.Fail("ERROR: Employee not found");
-
-            if (price < 0)
-                return OperationResult.Fail("ERROR: Price below 0");
-
-            try
-            {
-                Item item = _stock.AddItem(itemId, itemName, quantity);
-
-                _log.AddTransactionLog(new TransactionLogEntry(
-                    "Item Added", item.ID, item.Name, price, item.Quantity, employeeName, DateTime.Now));
-
-                return OperationResult.Ok();
-            }
-            catch (Exception ex)
-            {
-                return OperationResult.Fail(ex.Message);
-            }
+            var op = new AddItemOperation(_employees, _stock, _log, employeeName, itemId, itemName, quantity, price);
+            return op.Execute();
         }
 
         public OperationResult AddQuantityToItem(string employeeName, int itemId, int quantityToAdd, double price)
         {
-            if (_employees.FindEmployee(employeeName) == null)
-                return OperationResult.Fail("ERROR: Employee not found");
-
-            Item item = _stock.FindItem(itemId);
-            if (item == null)
-                return OperationResult.Fail("ERROR: Item not found");
-
-            if (price < 0)
-                return OperationResult.Fail("ERROR: Price below 0");
-
-            try
-            {
-                int newQuantity = item.Quantity + quantityToAdd;
-                _stock.UpdateQuantity(itemId, newQuantity);
-
-                _log.AddTransactionLog(new TransactionLogEntry(
-                    "Quantity Added", item.ID, item.Name, price, quantityToAdd, employeeName, DateTime.Now));
-
-                return OperationResult.Ok();
-            }
-            catch (Exception ex)
-            {
-                return OperationResult.Fail(ex.Message);
-            }
+            var op = new AddQuantityOperation(_employees, _stock, _log, employeeName, itemId, quantityToAdd, price);
+            return op.Execute();
         }
 
         public OperationResult TakeQuantityFromItem(string employeeName, int itemId, int quantityToRemove)
         {
-            if (_employees.FindEmployee(employeeName) == null)
-                return OperationResult.Fail("ERROR: Employee not found");
-
-            Item item = _stock.FindItem(itemId);
-            if (item == null)
-                return OperationResult.Fail("ERROR: Item not found");
-
-            try
-            {
-                int newQuantity = item.Quantity - quantityToRemove;
-                if (newQuantity < 0)
-                    return OperationResult.Fail("ERROR: Not enough stock");
-
-                _stock.UpdateQuantity(itemId, newQuantity);
-
-                _log.AddTransactionLog(new TransactionLogEntry(
-                    "Quantity Removed", item.ID, item.Name, -1, quantityToRemove, employeeName, DateTime.Now));
-
-
-                return OperationResult.Ok();
-            }
-            catch (Exception ex)
-            {
-                return OperationResult.Fail(ex.Message);
-            }
+            var op = new TakeQuantityOperation(_employees, _stock, _log, employeeName, itemId, quantityToRemove);
+            return op.Execute();
         }
     }
 }

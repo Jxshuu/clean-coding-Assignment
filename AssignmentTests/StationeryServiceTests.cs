@@ -7,7 +7,6 @@ namespace AssignmentTests
     [TestClass]
     public class StationeryServiceTests
     {
-        // Small helper to reduce repeated setup code
         private static StationeryService CreateServiceWithEmployee(
             string employeeName,
             out StockManager stock,
@@ -22,9 +21,6 @@ namespace AssignmentTests
             return new StationeryService(employees, stock, log);
         }
 
-        // ----------------------------
-        // AddItemToStock(...)
-        // ----------------------------
 
         [TestMethod]
         public void AddItemToStock_EmployeeNotFound_ReturnsFailure()
@@ -72,7 +68,7 @@ namespace AssignmentTests
             // Assert
             Assert.IsFalse(second.Success);
             Assert.IsFalse(string.IsNullOrWhiteSpace(second.Error));
-            // Avoid brittle exact-string asserts on exceptions
+      
             Assert.IsTrue(second.Error.ToLower().Contains("already"));
         }
 
@@ -99,15 +95,11 @@ namespace AssignmentTests
             Assert.AreEqual(1.0, entry.ItemPrice, 0.0001);
         }
 
-        // ----------------------------
-        // AddQuantityToItem(...)
-        // ----------------------------
-
         [TestMethod]
         public void AddQuantityToItem_EmployeeNotFound_ReturnsFailure()
         {
             // Arrange
-            var employees = new EmployeeManager(); // no employees
+            var employees = new EmployeeManager(); 
             var stock = new StockManager();
             var log = new TransactionLogManager();
             var service = new StationeryService(employees, stock, log);
@@ -172,15 +164,12 @@ namespace AssignmentTests
             Assert.AreEqual(2.0, last.ItemPrice, 0.0001);
         }
 
-        // ----------------------------
-        // TakeQuantityFromItem(...)
-        // ----------------------------
 
         [TestMethod]
         public void TakeQuantityFromItem_EmployeeNotFound_ReturnsFailure()
         {
             // Arrange
-            var employees = new EmployeeManager(); // no employees
+            var employees = new EmployeeManager(); 
             var stock = new StockManager();
             var log = new TransactionLogManager();
             var service = new StationeryService(employees, stock, log);
